@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Deletion — CastleFolio</title>
+  <meta name="description" content="How to permanently delete your optional CastleFolio Cross-Platform Pro Sync account and synced device records." />
+  <meta name="theme-color" content="#0b1630" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.png" alt="CastleFolio icon" width="36" height="36" />
+        <span>CastleFolio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="account-deletion.html" class="active">Account Deletion</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose">
+      <h1>Delete Your CastleFolio Pro Sync Account</h1>
+      <p>
+        CastleFolio does not require an account. If you opted into <strong>Cross-Platform Pro Sync</strong>
+        (via Sign in with Apple, Sign in with Google, or Email Magic Link), you can permanently delete your sync
+        account and associated device records at any time—either instantly in-app or via web email request below.
+      </p>
+
+      <h2>Option 1: Instant In-App Deletion (Immediate)</h2>
+      <ol>
+        <li>Open <strong>CastleFolio</strong> on Android, iPhone, iPad, or Mac.</li>
+        <li>Navigate to the <strong>CastleFolio Pro</strong> screen.</li>
+        <li>Under <strong>Optional Cross-Platform Pro Sync</strong>, tap <strong>Delete Pro Sync Account &amp; Data</strong>.</li>
+        <li>Re-authenticate with your Apple, Google, or Email Magic Link credentials to confirm. Deletion executes immediately via <code>DELETE /v1/sync/account</code>.</li>
+      </ol>
+
+      <h2>Option 2: Web Request (If You Already Uninstalled CastleFolio)</h2>
+      <p>
+        Use the offline email composer below to generate a pre-addressed deletion request to
+        <a href="mailto:privacy@castlefolio.app">privacy@castlefolio.app</a>. No form data is transmitted to any third-party script;
+        clicking the button simply opens your email client. Verified requests are completed within 7 calendar days.
+      </p>
+
+      <div class="form-box">
+        <div class="form-row">
+          <label for="provider">Sign-In Provider Used for Pro Sync</label>
+          <select id="provider">
+            <option value="Sign in with Apple">Sign in with Apple</option>
+            <option value="Sign in with Google">Sign in with Google</option>
+            <option value="Email Magic Link">Email Magic Link</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="identifier">Linked Email Address or Account ID (e.g., acct_...)</label>
+          <input id="identifier" type="text" placeholder="you@example.com or acct_1234567890ab" />
+        </div>
+        <button class="btn btn-primary" type="button" onclick="openDeletionEmail()">Prepare Deletion Email</button>
+        <p class="meta-note">Or email <a href="mailto:privacy@castlefolio.app?subject=CastleFolio%20Pro%20Sync%20Account%20Deletion%20Request">privacy@castlefolio.app</a> directly.</p>
+      </div>
+
+      <h2>Data Deleted vs. Data Preserved</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Action Taken</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sync Account Record (<code>accounts</code>)</td>
+              <td><strong>Permanently deleted immediately</strong> (including hashed Apple/Google/Email subject ID).</td>
+            </tr>
+            <tr>
+              <td>Synced Device Registry (<code>synced_devices</code>)</td>
+              <td><strong>Permanently deleted immediately</strong> (all up-to-5 device UUID bindings erased).</td>
+            </tr>
+            <tr>
+              <td>Email Magic Link Nonces (<code>magic_link_nonces</code>)</td>
+              <td><strong>Permanently deleted immediately</strong>.</td>
+            </tr>
+            <tr>
+              <td>Verified Store Receipt Binding</td>
+              <td><strong>Unlinked from your account</strong> (your Google Play / App Store purchase stays valid natively).</td>
+            </tr>
+            <tr>
+              <td>Local PDFs, Scans &amp; Annotations</td>
+              <td><strong>Preserved on your device</strong> (CastleFolio servers never hold your files).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Subscription Cancellation Reminder:</strong> Deleting your Cross-Platform Pro Sync account does not automatically
+        cancel an active Google Play or Apple App Store subscription. To stop future renewals, cancel directly in Google Play
+        Subscriptions or Apple App Store Account Settings.
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>&copy; 2026 CastleFolio (<code>com.castlefolio.app</code>).</span>
+      <div class="nav-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="account-deletion.html">Account Deletion</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openDeletionEmail() {
+      var provider = document.getElementById("provider").value;
+      var idVal = document.getElementById("identifier").value.trim() || "(please include your linked email or acct_ ID)";
+      var subject = encodeURIComponent("CastleFolio Pro Sync Account Deletion Request");
+      var body = encodeURIComponent(
+        "Hello CastleFolio Privacy Team,\n\n" +
+        "Please permanently delete my optional Cross-Platform Pro Sync account and all synced device records.\n\n" +
+        "Sign-in Provider: " + provider + "\n" +
+        "Linked Email / Account ID: " + idVal + "\n\n" +
+        "I understand this unlinks cross-platform sync without deleting my local files or canceling store subscriptions.\n"
+      );
+      window.location.href = "mailto:privacy@castlefolio.app?subject=" + subject + "&body=" + body;
+    }
+  </script>
+</body>
+</html>

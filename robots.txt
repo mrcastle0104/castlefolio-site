@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrcastle0104.github.io/castlefolio-site/sitemap.xml

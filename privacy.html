@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CastleFolio</title>
+  <meta name="description" content="CastleFolio Privacy Policy: 100% on-device PDF editing, OCR, redaction, and comparison with zero document uploads, zero ads, and minimal hashed license verification." />
+  <meta name="theme-color" content="#0b1630" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.png" alt="CastleFolio icon" width="36" height="36" />
+        <span>CastleFolio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="account-deletion.html">Account Deletion</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 23, 2026 • <strong>Application:</strong> CastleFolio (<code>com.castlefolio.app</code>)</p>
+
+      <div class="callout">
+        <strong>Zero-Document Guarantee:</strong> CastleFolio never uploads, reads, indexes, trains AI on, or stores your PDFs,
+        scanned pages, OCR text, signatures, redactions, passwords, or document diffs on any server. Every document operation
+        executes 100% locally on your device.
+      </div>
+
+      <h2>1. Store Privacy Summary (Apple App Privacy &amp; Google Play Data Safety)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Collected?</th>
+              <th>Purpose &amp; Storage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PDFs, Scans, Signatures, OCR Text</td>
+              <td><strong>No</strong></td>
+              <td>Processed 100% on-device; never transmitted off your device.</td>
+            </tr>
+            <tr>
+              <td>Advertising IDs, Analytics, Tracking</td>
+              <td><strong>No</strong></td>
+              <td>Zero ad SDKs, zero analytics trackers (<code>NSPrivacyTracking = false</code>).</td>
+            </tr>
+            <tr>
+              <td>Purchase History (Store Receipts)</td>
+              <td>Only if you buy Pro</td>
+              <td>App Functionality only — verified with Google Play / Apple StoreKit 2 and stored as a one-way SHA-256 hash.</td>
+            </tr>
+            <tr>
+              <td>Anonymous Installation Device ID</td>
+              <td>Only if you sync Pro</td>
+              <td>App Functionality only — random local UUID enforcing the 5-device Cross-Platform Pro Sync cap.</td>
+            </tr>
+            <tr>
+              <td>Hashed Sync Identity (Apple / Google / Email)</td>
+              <td>Optional opt-in only</td>
+              <td>App Functionality only — one-way SHA-256 hash stored solely to link Pro across your Android &amp; Apple devices.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Data We Do NOT Collect</h2>
+      <ul>
+        <li>No PDF files, document contents, file names, annotations, signatures, passwords, or OCR output.</li>
+        <li>No advertising identifiers (IDFA / AAID), cross-app tracking, or third-party ad networks.</li>
+        <li>No behavioral analytics, crash-screen recordings, keystroke telemetry, or location tracking.</li>
+      </ul>
+
+      <h2>3. Minimal Data Used for Billing &amp; Optional Cross-Platform Pro Sync</h2>
+      <p>
+        You can use CastleFolio Free completely offline without ever creating an account. If you purchase CastleFolio Pro
+        or optionally opt into Cross-Platform Pro Sync across Android, iPhone, iPad, and Mac, our verification service
+        (<code>billing-verifier</code>) processes only the strict minimum needed to validate your license:
+      </p>
+      <ul>
+        <li><strong>Store Purchase Receipts:</strong> Google Play purchase tokens or Apple StoreKit 2 signed JWS transactions are verified directly with Google or Apple over HTTPS (TLS 1.3) and stored only as a one-way SHA-256 hash alongside SKU, entitlement status, and expiration timestamp.</li>
+        <li><strong>Offline Ed25519 Entitlement Token:</strong> Upon verification, our service issues a cryptographically signed Ed25519 token stored locally in Android Keystore / Apple Keychain so your Pro license verifies completely offline.</li>
+        <li><strong>Anonymous Installation Device ID:</strong> A random per-install UUID generated locally to enforce the 5-device fair-use limit for Cross-Platform Pro Sync.</li>
+        <li><strong>Optional Sync Identity:</strong> If you link Sign in with Apple, Sign in with Google, or Email Magic Link, we store only a one-way SHA-256 hash of your provider subject ID or email address—never passwords or social profiles.</li>
+      </ul>
+
+      <h2>4. Device Permissions &amp; On-Device Storage</h2>
+      <ul>
+        <li><strong>Local Preferences &amp; Free Quota Counters:</strong> Stored locally via Android Room/DataStore and Apple <code>UserDefaults</code> (<code>CA92.1</code>) / Keychain strictly for app settings, recent files, and local free-tier counters.</li>
+        <li><strong>File Timestamps:</strong> Accessed locally (<code>C617.1</code>, <code>DDA9.1</code>) solely to display modified dates for PDFs you open inside the app.</li>
+        <li><strong>Camera &amp; Photos Access:</strong> Requested only when you tap <em>Scan Document</em> or <em>Export PDF Pages to Images</em>. Captured and exported files remain strictly on your device.</li>
+      </ul>
+
+      <h2>5. Data Sharing &amp; Third Parties</h2>
+      <p>
+        We do not sell, rent, or share user data with advertisers or data brokers. Receipt verification communicates solely
+        with official Google Play Billing / Play Integrity APIs and Apple App Store Server APIs, and optional sign-in verifies
+        tokens with Apple or Google OIDC endpoints.
+      </p>
+
+      <h2>6. Data Retention &amp; Your Right to Delete</h2>
+      <p>
+        You may permanently delete your optional Cross-Platform Pro Sync account, synced device records, and any email
+        magic-link nonces at any time directly inside the app (<strong>CastleFolio Pro → Delete Pro Sync Account &amp; Data</strong>)
+        or via our <a href="account-deletion.html">Account Deletion page</a>. Deleting your sync account never deletes your
+        local PDFs or native Google Play / Apple App Store purchases.
+      </p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        CastleFolio is a general-audience productivity tool and does not knowingly collect personal information from children
+        under 13 (or the minimum age required in your jurisdiction).
+      </p>
+
+      <h2>8. Changes &amp; Contact</h2>
+      <p>
+        Material updates to this Privacy Policy will be published on this page with an updated effective date.
+        For privacy questions or deletion requests, email <a href="mailto:privacy@castlefolio.app">privacy@castlefolio.app</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>&copy; 2026 CastleFolio (<code>com.castlefolio.app</code>).</span>
+      <div class="nav-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="account-deletion.html">Account Deletion</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
